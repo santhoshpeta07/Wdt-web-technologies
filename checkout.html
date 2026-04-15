@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Checkout</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da') no-repeat center center/cover;
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+.header {
+  text-align: center;
+  color: white;
+  padding: 20px;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.step {
+  text-align: center;
+}
+
+.step-circle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ccc;
+  line-height: 35px;
+  margin: auto;
+  color: black;
+}
+
+.step.active .step-circle {
+  background: #28a745;
+  color: white;
+}
+
+.step-line {
+  width: 80px;
+  height: 3px;
+  background: #ccc;
+  margin: 0 10px;
+}
+
+.step.active + .step-line {
+  background: #28a745;
+}
+
+.glass {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  color: white;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.form-control, .form-select {
+  background: rgba(255,255,255,0.9);
+  border-radius: 10px;
+}
+
+.btn-gold {
+  background: linear-gradient(45deg, #c8a97e, #a67c52);
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.btn-gold:hover {
+  transform: scale(1.05);
+}
+
+.order-box {
+  position: sticky;
+  top: 20px;
+}
+
+.total {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.coupon-box input {
+  border-radius: 20px 0 0 20px;
+}
+
+.coupon-box button {
+  border-radius: 0 20px 20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">INFINITE STORE</div>
+
+<div class="progress-steps">
+  <div class="step">
+    <div class="step-circle">1</div>
+    <small class="text-white">Cart</small>
+  </div>
+
+  <div class="step-line"></div>
+
+  <div class="step active">
+    <div class="step-circle">2</div>
+    <small class="text-white">Checkout</small>
+  </div>
+
+  <div class="step-line"></div>
+
+  <div class="step">
+    <div class="step-circle">3</div>
+    <small class="text-white">Done</small>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+
+    <!-- LEFT FORM -->
+    <div class="col-lg-8">
+      <div class="p-4 glass">
+        <h5>Billing Details</h5>
+
+        <form>
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <input class="form-control" placeholder="First Name">
+            </div>
+
+            <div class="col-md-6">
+              <input class="form-control" placeholder="Last Name">
+            </div>
+
+            <div class="col-12">
+              <input class="form-control" placeholder="Company (optional)">
+            </div>
+
+            <div class="col-12">
+              <select class="form-select">
+                <option>Country</option>
+                <option>USA</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <input class="form-control" placeholder="Street Address">
+            </div>
+
+            <div class="col-md-6">
+              <input class="form-control" placeholder="City">
+            </div>
+
+            <div class="col-md-4">
+              <input class="form-control" placeholder="State">
+            </div>
+
+            <div class="col-md-2">
+              <input class="form-control" placeholder="ZIP">
+            </div>
+
+            <div class="col-md-6">
+              <input class="form-control" placeholder="Email">
+            </div>
+
+            <div class="col-md-6">
+              <input class="form-control" placeholder="Phone">
+            </div>
+
+          </div>
+
+          <hr class="my-4 text-white">
+
+          <h6>Payment</h6>
+
+          <div class="row g-3">
+            <div class="col-12">
+              <input class="form-control" placeholder="Card Number">
+            </div>
+
+            <div class="col-md-6">
+              <input class="form-control" placeholder="MM/YY">
+            </div>
+
+            <div class="col-md-6">
+              <input class="form-control" placeholder="CVV">
+            </div>
+          </div>
+
+          <button class="btn btn-gold w-100 mt-4">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT ORDER -->
+    <div class="col-lg-4">
+      <div class="p-4 glass order-box">
+        <h6>Your Order</h6>
+
+        <hr class="text-white">
+
+        <div class="d-flex justify-content-between">
+          <span>Gummies ×2</span>
+          <span>$60</span>
+        </div>
+
+        <div class="coupon-box d-flex mt-3">
+          <input class="form-control" placeholder="Coupon code">
+          <button class="btn btn-success">Apply</button>
+        </div>
+
+        <div class="d-flex justify-content-between text-success mt-3">
+          <span>Discount</span>
+          <span>- $12</span>
+        </div>
+
+        <div class="d-flex justify-content-between mt-2">
+          <span>Shipping</span>
+          <span>$0</span>
+        </div>
+
+        <hr class="text-white">
+
+        <div class="d-flex justify-content-between total">
+          <span>Total</span>
+          <span>$48</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

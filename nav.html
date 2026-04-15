@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Navbar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- LOGO -->
+      <div class="text-xl font-bold text-blue-600">MySite</div>
+
+      <!-- DESKTOP MENU -->
+      <div class="hidden md:flex space-x-8 items-center">
+        <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600">About</a>
+
+        <!-- DROPDOWN -->
+        <div class="relative">
+          <button onclick="toggleDesktopDropdown()" class="text-gray-700 hover:text-blue-600">
+            Services ▼
+          </button>
+
+          <div id="desktopDropdown" class="hidden absolute bg-white mt-2 w-44 shadow-lg rounded">
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Web Design</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">SEO</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Security</a>
+          </div>
+        </div>
+
+        <a href="#" class="text-gray-700 hover:text-blue-600">Contact</a>
+
+        <!-- BUTTON -->
+        <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+          Login
+        </button>
+      </div>
+
+      <!-- MOBILE BUTTON -->
+      <div class="md:hidden">
+        <button onclick="toggleMenu()">☰</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md">
+    <a href="#" class="block px-4 py-2 border-b">Home</a>
+    <a href="#" class="block px-4 py-2 border-b">About</a>
+
+    <!-- MOBILE DROPDOWN -->
+    <button onclick="toggleMobileDropdown()" class="w-full text-left px-4 py-2 border-b">
+      Services ▼
+    </button>
+
+    <div id="mobileDropdown" class="hidden bg-gray-100">
+      <a href="#" class="block px-6 py-2">Web Design</a>
+      <a href="#" class="block px-6 py-2">SEO</a>
+      <a href="#" class="block px-6 py-2">Security</a>
+    </div>
+
+    <a href="#" class="block px-4 py-2 border-b">Contact</a>
+
+    <button class="w-full text-left px-4 py-2 bg-blue-600 text-white">
+      Login
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="text-center py-20">
+  <h1 class="text-4xl font-bold">Modern Navbar Example</h1>
+  <p class="text-gray-600 mt-2">Responsive design with dropdown & button</p>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+}
+
+function toggleDesktopDropdown() {
+  document.getElementById("desktopDropdown").classList.toggle("hidden");
+}
+
+function toggleMobileDropdown() {
+  document.getElementById("mobileDropdown").classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>

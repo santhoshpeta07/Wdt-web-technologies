@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Form 3</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:linear-gradient(to right,#ff7e5f,#feb47b);
+}
+
+.box{
+    width:450px;
+    margin:50px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+.error{
+    color:red;
+    font-size:12px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#ff5722;
+    color:white;
+    border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2 align="center">Student Registration</h2>
+
+<form onsubmit="return validate3()">
+
+<input type="text" id="enroll3" placeholder="Enrollment No">
+<span id="e_enroll3" class="error"></span>
+
+<input type="text" id="name3" placeholder="Name">
+<span id="e_name3" class="error"></span>
+
+<input type="password" id="pass3" placeholder="Password">
+<span id="e_pass3" class="error"></span>
+
+<input type="password" id="cpass3" placeholder="Confirm Password">
+<span id="e_cpass3" class="error"></span>
+
+<input type="text" id="phone3" placeholder="Phone">
+<span id="e_phone3" class="error"></span>
+
+<button>Register</button>
+
+</form>
+</div>
+
+<script>
+function validate3(){
+
+let valid=true;
+
+let enroll=document.getElementById("enroll3");
+let name=document.getElementById("name3");
+let pass=document.getElementById("pass3");
+let cpass=document.getElementById("cpass3");
+let phone=document.getElementById("phone3");
+
+document.querySelectorAll(".error").forEach(e=>e.innerText="");
+
+if(enroll.value.length<5){
+document.getElementById("e_enroll3").innerText="Invalid Enrollment";
+valid=false;
+}
+
+if(name.value.length<3){
+document.getElementById("e_name3").innerText="Name too short";
+valid=false;
+}
+
+if(pass.value.length<6){
+document.getElementById("e_pass3").innerText="Minimum 6 characters";
+valid=false;
+}
+
+if(pass.value!==cpass.value){
+document.getElementById("e_cpass3").innerText="Passwords not matching";
+valid=false;
+}
+
+if(!/^[0-9]{10}$/.test(phone.value)){
+document.getElementById("e_phone3").innerText="Invalid phone";
+valid=false;
+}
+
+return valid;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Quiz Portal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+/* NAVBAR */
+nav{
+    background:#020617;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+}
+
+nav h2{color:#38bdf8;}
+nav a{color:white;margin-left:15px;text-decoration:none;}
+
+/* SECTIONS */
+.section{
+    display:none;
+    text-align:center;
+    padding:50px;
+}
+
+.active{display:block;}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    width:600px;
+    margin:auto;
+    border-radius:10px;
+}
+
+/* OPTIONS */
+.option{
+    background:#334155;
+    margin:10px 0;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.option.selected{
+    background:#22c55e;
+}
+
+/* BUTTONS */
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    margin:10px;
+    cursor:pointer;
+}
+
+.start{background:#22c55e;}
+.next{background:#3b82f6;}
+.back{background:#64748b;}
+
+.progress{
+    margin-bottom:10px;
+    color:#94a3b8;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h2>QuizPortal</h2>
+<div>
+<a href="#">Home</a>
+<a href="#">Quiz</a>
+<a href="#">Contact</a>
+</div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+<h1>Welcome to Cyber Quiz</h1>
+<p>Test your Web Development knowledge</p>
+<button class="start" onclick="startQuiz()">Start Quiz</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+<div class="card">
+
+<p class="progress" id="progress"></p>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<div>
+<button class="back" onclick="prev()">⬅ Back</button>
+<button class="next" onclick="next()">Next ➡</button>
+</div>
+
+</div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="section">
+<h1>Quiz Completed 🎉</h1>
+<h2 id="score"></h2>
+<button class="start" onclick="restart()">Restart</button>
+</div>
+
+<script>
+
+let quiz=[
+{q:"HTML stands for?",o:["Hyper Text Markup Language","None","None","None"],a:0},
+{q:"CSS used for?",o:["Styling","DB","None","None"],a:0},
+{q:"JS is?",o:["Programming","None","None","None"],a:0},
+{q:"HTTP?",o:["Protocol","None","None","None"],a:0},
+{q:"Git?",o:["Version control","None","None","None"],a:0},
+{q:"Bootstrap?",o:["Framework","None","None","None"],a:0},
+{q:"Flexbox?",o:["Layout","None","None","None"],a:0},
+{q:"Grid?",o:["Layout","None","None","None"],a:0},
+{q:"Tailwind?",o:["CSS","None","None","None"],a:0},
+{q:"DOM?",o:["Model","None","None","None"],a:0},
+{q:"JSON?",o:["Data","None","None","None"],a:0},
+{q:"AJAX?",o:["Async","None","None","None"],a:0},
+{q:"Event?",o:["Click","None","None","None"],a:0},
+{q:"Loop?",o:["for","None","None","None"],a:0},
+{q:"Array?",o:["[]","None","None","None"],a:0},
+{q:"Object?",o:["{}","None","None","None"],a:0},
+{q:"Selector?",o:[".class","None","None","None"],a:0},
+{q:"Media query?",o:["Responsive","None","None","None"],a:0},
+{q:"Form tag?",o:["form","None","None","None"],a:0},
+{q:"Input type email?",o:["Validates","None","None","None"],a:0}
+];
+
+let index=0;
+let answers=new Array(quiz.length).fill(null);
+
+// START
+function startQuiz(){
+document.getElementById("home").classList.remove("active");
+document.getElementById("quiz").classList.add("active");
+load();
+}
+
+// LOAD QUESTION
+function load(){
+let q=quiz[index];
+
+document.getElementById("progress").innerText=
+`Question ${index+1} of ${quiz.length}`;
+
+document.getElementById("question").innerText=q.q;
+
+let html="";
+q.o.forEach((opt,i)=>{
+html+=`<div class="option ${answers[index]==i?"selected":""}"
+onclick="select(${i})">${opt}</div>`;
+});
+
+document.getElementById("options").innerHTML=html;
+}
+
+// SELECT
+function select(i){
+answers[index]=i;
+load();
+}
+
+// NEXT
+function next(){
+if(index<quiz.length-1){
+index++;
+load();
+}else showResult();
+}
+
+// BACK
+function prev(){
+if(index>0){
+index--;
+load();
+}
+}
+
+// RESULT
+function showResult(){
+let score=0;
+quiz.forEach((q,i)=>{
+if(q.a===answers[i]) score++;
+});
+
+document.getElementById("quiz").classList.remove("active");
+document.getElementById("result").classList.add("active");
+
+document.getElementById("score").innerText=
+`Your Score: ${score} / ${quiz.length}`;
+}
+
+// RESTART
+function restart(){
+index=0;
+answers.fill(null);
+
+document.getElementById("result").classList.remove("active");
+document.getElementById("home").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>

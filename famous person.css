@@ -1,0 +1,84 @@
+/* Page background */
+body {
+    background-color: #e6e6e6;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+}
+
+/* Main container */
+.container {
+    background-color: #f2f2f2;
+    width: 75%;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+/* Titles */
+h1 {
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-weight: normal;
+    margin-top: 0;
+}
+
+/* Subtitle */
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Description */
+.description {
+    font-size: 14px;
+    width: 90%;
+    margin: 0 auto 20px auto;
+}
+
+/* Image section */
+.image-section img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.caption {
+    font-size: 13px;
+    color: gray;
+    margin-top: 8px;
+}
+
+/* Timeline */
+.timeline {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.timeline ul {
+    padding-left: 20px;
+}
+
+.timeline li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Footer */
+.footer {
+    margin-top: 20px;
+}
+
+.footer a {
+    text-decoration: none;
+    font-style: italic;
+    color: black;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
